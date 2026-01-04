@@ -1,0 +1,145 @@
+﻿@model IEnumerable<POS.Models.Order>
+@{
+    ViewData["Title"] = "Orders Management";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="~/css/index.css" rel="stylesheet" />
+}
+
+<div class="pos-container py-4">
+    <div class="container">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="fw-bold text-dark mb-2 display-5">
+                            <i class="bi bi-speedometer2 me-3"></i>POS Dashboard
+                        </h1>
+                        <p class="text-muted lead">Manage and track restaurant orders in real-time</p>
+                    </div>
+                    <div class="text-end">
+                        <div class="text-muted small" id="lastUpdated">
+                            <i class="bi bi-clock me-1"></i>Last updated: <span id="updateTime">Just now</span>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm mt-1" onclick="loadAllOrders()">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stat-card stat-pending">
+                    <i class="bi bi-clock-history display-6 text-warning mb-2"></i>
+                    <h3 class="fw-bold text-dark" id="pendingCount">0</h3>
+                    <p class="text-muted mb-0">Pending Orders</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card stat-approved">
+                    <i class="bi bi-check-circle display-6 text-primary mb-2"></i>
+                    <h3 class="fw-bold text-dark" id="approvedCount">0</h3>
+                    <p class="text-muted mb-0">Approved Orders</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card stat-completed">
+                    <i class="bi bi-check2-all display-6 text-success mb-2"></i>
+                    <h3 class="fw-bold text-dark" id="completedCount">0</h3>
+                    <p class="text-muted mb-0">Completed Orders</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card stat-cancelled">
+                    <i class="bi bi-x-circle display-6 text-danger mb-2"></i>
+                    <h3 class="fw-bold text-dark" id="cancelledCount">0</h3>
+                    <p class="text-muted mb-0">Cancelled Orders</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs justify-content-center mb-4" id="orderTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button">
+                    <i class="bi bi-clock-history me-2"></i>Pending
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="approved-tab" data-bs-toggle="tab" data-bs-target="#approved" type="button">
+                    <i class="bi bi-check-circle me-2"></i>Approved
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed" type="button">
+                    <i class="bi bi-check2-all me-2"></i>Completed
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="cancelled-tab" data-bs-toggle="tab" data-bs-target="#cancelled" type="button">
+                    <i class="bi bi-x-circle me-2"></i>Cancelled
+                </button>
+            </li>
+        </ul>
+
+        <div class="row">
+            <!-- Orders List -->
+            <div class="col-lg-5 mb-4">
+                <div class="order-list-container p-3">
+                    <div class="tab-content" id="orderTabsContent">
+                        <div class="tab-pane fade show active" id="pending">
+                            <!-- Content loaded dynamically -->
+                        </div>
+                        <div class="tab-pane fade" id="approved">
+                            <!-- Content loaded dynamically -->
+                        </div>
+                        <div class="tab-pane fade" id="completed">
+                            <!-- Content loaded dynamically -->
+                        </div>
+                        <div class="tab-pane fade" id="cancelled">
+                            <!-- Content loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Details -->
+            <div class="col-lg-7 mb-4">
+                <div class="order-details-card">
+                    <div class="card-header bg-success text-white fw-bold d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="bi bi-receipt me-2"></i>Order Details
+                        </span>
+                        <span class="badge bg-light text-dark fs-6" id="orderStatusBadge">Select Order</span>
+                    </div>
+                    <div class="card-body p-4" id="orderDetails" style="overflow-y: auto;">
+                        <div class="empty-state">
+                            <i class="bi bi-inbox display-1 text-muted"></i>
+                            <h4 class="text-muted">No Order Selected</h4>
+                            <p class="text-muted">Select an order from the list to view details</p>
+                        </div>
+                    </div>
+                    <div class="card-footer d-flex justify-content-between align-items-center">
+                        <div class="text-muted small">
+                            <i class="bi bi-info-circle me-1"></i>
+                            <span id="orderTimeInfo">Select an order to see timing information</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script src="~/js/index.js"></script>
+    
+}

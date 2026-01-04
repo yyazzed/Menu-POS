@@ -1,0 +1,207 @@
+ /* Enhanced POS Styles */
+.pos-container {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+}
+
+.nav-tabs .nav-link {
+    border: none;
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    color: #6c757d;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+    .nav-tabs .nav-link::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(135deg, #28a745, #20c997);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    .nav-tabs .nav-link.active {
+        color: #28a745;
+        background: transparent;
+        border: none;
+    }
+
+        .nav-tabs .nav-link.active::before {
+            width: 100%;
+        }
+
+    .nav-tabs .nav-link:hover {
+        color: #28a745;
+        transform: translateY(-2px);
+    }
+
+.order-stats {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+.stat-pending {
+    background: linear-gradient(135deg, #fff3cd, #ffc107);
+}
+
+.stat-approved {
+    background: linear-gradient(135deg, #cce7ff, #007bff);
+}
+
+.stat-completed {
+    background: linear-gradient(135deg, #d4edda, #28a745);
+}
+
+.stat-cancelled {
+    background: linear-gradient(135deg, #f8d7da, #dc3545);
+}
+
+.order-list-container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    height: 600px;
+    overflow-y: auto;
+}
+
+.order-details-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.order-item {
+    border: none;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+}
+
+    .order-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .order-item.active {
+        border-left-color: #28a745;
+        background: linear-gradient(135deg, #f8fff9, #ffffff);
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);
+    }
+
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.action-buttons {
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.order-item:hover .action-buttons {
+    opacity: 1;
+}
+
+.order-item.active .action-buttons {
+    opacity: 1;
+}
+
+.btn-action {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+    .btn-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+/* Custom scrollbar */
+.order-list-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.order-list-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.order-list-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 10px;
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #6c757d;
+}
+
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .order-list-container, .order-details-card {
+        height: 400px;
+    }
+
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+}
+
+ 
